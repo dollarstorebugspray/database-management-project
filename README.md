@@ -22,8 +22,9 @@ The connection settings are in `backend/src/main/resources/application.propertie
 
 ```fish
 cd backend
-$env:DB_PASSWORD = "CHOOSE_A_PASSWORD"
-.\mvnw.cmd spring-boot:run
+set -gx DB_PASSWORD "CHOOSE_A_PASSWORD"
+chmod +x mvnw
+.\mvnw spring-boot:run
 ```
 Wait for `Started BackendApplication`; http://localhost:8080/api/products should then show product data.
 
@@ -31,10 +32,10 @@ Wait for `Started BackendApplication`; http://localhost:8080/api/products should
 
 In a second PowerShell window:
 
-```powershell
+```fish
 cd frontend
-npm.cmd install
-npm.cmd start
+npm install
+npm start
 ```
 
 Open http://localhost:4200. `npm.cmd install` is only needed the first time.
