@@ -2,11 +2,11 @@ Requirements
 
 - Java JDK 25
 - Node.js 22.12 or newer
-- MySQL Server 8.0.16 or newer on port 3306, and MySQL Workbench
+- MariaDB 12.3.4 8.0.16 or newer on port 3306, and Database Workbench 7
 
 1. Set up the database
 
-In MySQL Workbench, connected as `root`:
+In Database Workbench, connected as `root`:
 
 1. Run `database/schema.sql`, then `database/sample-data.sql` (Execute All, `Ctrl+Shift+Enter`). Run them only once.
 2. Create the account the backend uses:
@@ -20,7 +20,7 @@ The connection settings are in `backend/src/main/resources/application.propertie
 
 2. Start the backend
 
-```powershell
+```fish
 cd backend
 $env:DB_PASSWORD = "CHOOSE_A_PASSWORD"
 .\mvnw.cmd spring-boot:run
