@@ -51,7 +51,3 @@ It also fixes the previously misplaced `orderItem.setUnitCost(product.getCostPri
 ## Data setup
 
 Use the project's database schema and sample-data SQL for a fresh database. If your database is already populated, **do not rerun sample-data.sql** because fixed primary keys will conflict and you may overwrite earlier work. The report's gross profit is unavailable when historical `unit_cost` is null.
-
-## Limitations
-
-This is a coursework/demo UI, not a production retail system: there is no authentication/roles or real card charging. The backend performs inventory checks and transaction handling. The current API supports changing stock quantities for existing store-product pairs, not creating new product catalog entries or new store-product relationships.
