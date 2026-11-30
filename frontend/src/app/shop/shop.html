@@ -7,6 +7,17 @@
 
   <div class="shop-layout">
     <aside class="filters card card-pad" aria-label="Filters">
+      <label class="field">
+      Store
+      <select [ngModel]="catalog.storeId()"
+              (ngModelChange)="catalog.setStore($event)">
+        @for (store of catalog.stores(); track store.storeId) {
+          <option [ngValue]="store.storeId">
+            #{{ store.storeId }} {{ store.city }} - {{ store.street }}
+          </option>
+        }
+      </select>
+    </label>
       <form (ngSubmit)="applySearch()">
         <label class="field">
           Search

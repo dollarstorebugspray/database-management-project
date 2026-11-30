@@ -5,15 +5,6 @@
       <p class="tagline">Database project · online grocery ordering</p>
     </div>
 
-    <label class="store-picker">
-      Store
-      <select [ngModel]="catalog.storeId()" (ngModelChange)="changeStore($event)">
-        @for (store of catalog.stores(); track store.storeId) {
-          <option [ngValue]="store.storeId">#{{ store.storeId }} {{ store.city }} - {{ store.street }}</option>
-        }
-      </select>
-    </label>
-
     <div class="account">
       @if (session.user(); as user) {
         <span class="who">{{ user.name }} ({{ roleLabel(user.role) }})</span>

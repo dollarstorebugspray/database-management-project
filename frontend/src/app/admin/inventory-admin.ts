@@ -24,22 +24,33 @@ interface DeliveryDialog {
   imports: [FormsModule, CurrencyPipe, DatePipe],
   template: `
     <div class="page">
-      <div class="page-head">
+      <div class="page-head inventory-header">
         <div>
           <h1>Inventory</h1>
           <p>Store #{{ catalog.storeId() }} {{ catalog.store()?.city }}</p>
+
+          <p class="counts">
+            {{ carriedCount() }} products carried,
+            <span class="stock-low">{{ lowCount() }} low stock (5 or less)</span>,
+            <span class="stock-out">{{ outCount() }} out of stock</span>
+          </p>
         </div>
-        <div class="row">
-          <button class="btn" type="button" (click)="openCategory()">New category</button>
-          <button class="btn btn-primary" type="button" (click)="openProduct(null)">New product</button>
+
+        <div class="inventory-controls">
+          <div class="row">
+            <button class="btn" type="button" (click)="openCategory()">New category</button>
+            <button class="btn btn-primary" type="button" (click)="openProduct(null)">New product</button>
+          </div>
+          <label class="field">
+            Store
+            <select [ngModel]="catalog.storeId()" (ngModelChange)="catalog.setStore($event)">
+              @for (store of catalog.stores(); track store.storeId) {
+                <option [ngValue]="store.storeId">#{{ store.storeId }} {{ store.city }} - {{ store.street }}</option>
+              }
+            </select>
+          </label>
         </div>
       </div>
-
-      <p class="counts">
-        {{ carriedCount() }} products carried,
-        <span class="stock-low">{{ lowCount() }} low stock (5 or less)</span>,
-        <span class="stock-out">{{ outCount() }} out of stock</span>
-      </p>
 
       <div class="toolbar">
         <div class="field">
@@ -253,7 +264,30 @@ interface DeliveryDialog {
     }
   `,
   styles: `
+  .inventory-controls {
+    display: grid;
+    gap: 6px;
+    min-width: 0;
+    justify-items: end;
+  }
+
+  .inventory-controls .field {
+    margin: 0;
+    width: 100%;
+  }
+
+  .inventory-controls select {
+    width: 100%;
+    min-width: 0;
+  }
     .counts { margin-bottom: 12px; }
+    .page-head.inventory-header {
+      align-items: flex-start;
+    }
+    .inventory-header .counts {
+      margin-top: 8px;
+      margin-bottom: 0;
+    }
     .actions, .date { white-space: nowrap; }
     .refreshing { opacity: 0.55; }
     .prod { display: flex; align-items: center; gap: 10px; }

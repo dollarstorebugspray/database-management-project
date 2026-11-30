@@ -1,5 +1,4 @@
 import { Component, computed, effect, inject, untracked } from '@angular/core';
-import { FormsModule } from '@angular/forms';
 
 import { CustomersAdminComponent } from './admin/customers-admin';
 import { DashboardComponent } from './admin/dashboard';
@@ -34,7 +33,6 @@ const VIEW_LABELS: Record<View, string> = {
 @Component({
   selector: 'app-root',
   imports: [
-    FormsModule,
     ShopComponent,
     CartPanelComponent,
     AuthDialogComponent,
@@ -62,7 +60,6 @@ export class App {
     this.session.allowedViews().includes(this.nav.view()) ? this.nav.view() : 'shop'
   );
 
-  private storeChangedByUser = false;
 
   constructor() {
     this.session.init();
@@ -72,18 +69,16 @@ export class App {
       const storeId = this.catalog.storeId();
       untracked(() => {
         const dropped = this.cart.useStore(storeId);
-        if (dropped && this.storeChangedByUser) {
-          this.toast.show('Your cart was emptied because you switched stores.', 'info');
+        if (dropped) {
+          this.toast.show(
+            'Your cart was emptied because you switched stores.',
+            'info'
+          );
         }
-        this.storeChangedByUser = false;
       });
     });
   }
 
-  changeStore(storeId: number): void {
-    this.storeChangedByUser = true;
-    this.catalog.setStore(storeId);
-  }
 
   goHome(): void {
     this.nav.go(this.session.isStaff() ? 'dashboard' : 'shop');
